@@ -28,4 +28,13 @@ export const ordersRepository = {
   findByStoreId: async (storeId) => {
     return await StoreModel.findById(id);
   },
+  insertManyOrders: async (orders) => {
+    return await OrderModel.insertMany(orders);
+  },
+  insertManyUsers: async (users) => {
+    return await UserModel.insertMany(users);
+  },
+  insertManyStores: async (stores) => {
+    return await StoreModel.insertMany(stores);
+  },
 };
