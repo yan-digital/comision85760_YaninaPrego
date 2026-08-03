@@ -1,4 +1,5 @@
 import { storesRepository } from "../repositories/stores.repository.js";
+import { USER_ROLES } from "../constants/index.js";
 
 export const storesService = {
   getStores: async () => {
@@ -26,7 +27,7 @@ export const storesService = {
       error.statusCode = 404;
       throw error;
     }
-    if (user.role !== "store") {
+    if (user.role !== USER_ROLES.STORE) {
       const error = new Error("El propietario debe tener el rol de tienda");
       error.statusCode = 400;
       throw error;

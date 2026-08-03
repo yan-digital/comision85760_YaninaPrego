@@ -1,4 +1,5 @@
 import { ordersRepository } from "../repositories/orders.repository.js";
+import { ORDER_STATUS } from "../constants/index.js";
 
 export const ordersService = {
   getOrders: async () => {
@@ -40,19 +41,19 @@ export const ordersService = {
     const newOrder = {
       ...orderData,
       total,
-      status: "created",
+      status: ORDER_STATUS.CREATED,
       priority: "normal",
     };
     return ordersRepository.create(newOrder);
   },
   updateOrderStatus: async (id, status) => {
     const validStatuses = [
-      "created",
-      "assigned",
-      "picked_up",
-      "in_transit",
-      "delivered",
-      "cancelled",
+      ORDER_STATUS.CREATED,
+      ORDER_STATUS.ASSIGNED,
+      ORDER_STATUS.PICKED_UP,
+      ORDER_STATUS.IN_TRANSIT,
+      ORDER_STATUS.DELIVERED,
+      ORDER_STATUS.CANCELED,
     ];
     if (!validStatuses.includes(status)) {
       const error = new Error("Estado de pedido inválido");

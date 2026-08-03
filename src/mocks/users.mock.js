@@ -1,0 +1,17 @@
+import { faker } from "@faker-js/faker";
+import { USER_ROLES } from "../constants/index.js";
+
+export const generateUserMock = () => {
+  return {
+    firstName: faker.person.firstName(),
+    lastName: faker.person.lastName(),
+    email: faker.internet.email(),
+    password: faker.internet.password(),
+    role: USER_ROLES.CUSTOMER,
+  };
+};
+
+/*export const generateUsersMock = (count) => {
+  return Array.from({ length: count }, () => generateUserMock());
+};
+*/

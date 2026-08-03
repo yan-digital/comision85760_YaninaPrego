@@ -1,4 +1,5 @@
 import { usersRepository } from "../repositories/user.repository.js";
+import { USER_ROLES } from "../constants/index.js";
 
 export const usersService = {
   getUsers: async () => {
@@ -20,7 +21,7 @@ export const usersService = {
       error.statusCode = 400;
       throw error;
     }
-    const validRoles = ["user", "admin"];
+    const validRoles = Object.values(USER_ROLES);
 
     if (role && !validRoles.includes(role)) {
       const error = new Error("Rol inválido");
