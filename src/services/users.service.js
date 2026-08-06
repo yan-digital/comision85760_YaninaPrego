@@ -1,4 +1,4 @@
-import { usersRepository } from "../repositories/user.repository.js";
+import { usersRepository } from "../repositories/users.repository.js";
 import { USER_ROLES } from "../constants/index.js";
 
 export const usersService = {
