@@ -1,6 +1,6 @@
-import { generateUserMock } from "../mocks/users.mock.js";
-import { generateOrderMock } from "../mocks/orders.mock.js";
-import { generateStoreMock } from "../mocks/stores.mock.js";
+import { generateUserMocks } from "../mocks/users.mock.js";
+import { generateOrderMocks } from "../mocks/orders.mock.js";
+import { generateStoreMocks } from "../mocks/stores.mock.js";
 import { ordersRepository } from "../repositories/orders.repository.js";
 import { USER_ROLES } from "../constants/index.js";
 

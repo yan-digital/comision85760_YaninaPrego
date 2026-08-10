@@ -7,8 +7,8 @@ const availableRoles = [USER_ROLES.CUSTOMER, USER_ROLES.STORE];
 export const generateUserMock = async () => {
   const password = await bcrypt.hash("coder123", 10);
   return {
-    firstname: faker.name.firstName(),
-    lastname: faker.name.lastName(),
+    firstName: faker.person.firstName(),
+    lastName: faker.person.lastName(),
     email: faker.internet.email().toLowerCase(),
     password,
     role: faker.helpers.arrayElement(availableRoles),
