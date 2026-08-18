@@ -19,4 +19,7 @@ export const usersRepository = {
   delete: async (id) => {
     return await UserModel.findByIdAndDelete(id);
   },
+  insertManyUsers: async (users) => {
+    return await UserModel.insertMany(users);
+  },
 };

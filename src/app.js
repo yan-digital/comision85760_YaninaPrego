@@ -4,6 +4,9 @@ import usersRouter from "./routes/users.router.js";
 import storesRouter from "./routes/stores.router.js";
 import ordersRouter from "./routes/orders.router.js";
 import mocksRouter from "./routes/mocks.router.js";
+import loggerRouter from "./routes/logger.router.js";
+import { errorHandler } from "./middlewares/errorHandler.js";
+import { notFoundHandler } from "./middlewares/notFoundHandler.js";
 import { envConfig } from "./config/env.js";
 
 const app = express();
@@ -29,15 +32,12 @@ app.use("/api/users", usersRouter);
 app.use("/api/stores", storesRouter);
 app.use("/api/orders", ordersRouter);
 
-if (envConfig.nodeEnv !== "production") {
+if (!envConfig.isProd) {
   app.use("/api/mocks", mocksRouter);
+  app.use("/api/logger-test", loggerRouter);
 }
 
-app.use((req, res) => {
-  res.status(404).json({
-    status: "error",
-    message: "Ruta no encontrada",
-  });
-});
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;

@@ -1,5 +1,4 @@
 import StoreModel from "../models/store.model.js";
-import UserModel from "../models/user.model.js";
 
 export const storesRepository = {
   findAll: async () => {
@@ -20,7 +19,7 @@ export const storesRepository = {
   delete: async (id) => {
     return await StoreModel.findByIdAndDelete(id);
   },
-  findOwnerById: async (id) => {
-    return await UserModel.findById(id);
+  insertManyStores: async (stores) => {
+    return await StoreModel.insertMany(stores);
   },
 };

@@ -1,5 +1,4 @@
 import { Router } from "express";
-import UserModel from "../models/user.model.js";
 import {
   getUsers,
   getUserById,

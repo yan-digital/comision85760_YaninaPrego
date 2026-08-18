@@ -1,46 +1,63 @@
 import { usersService } from "../services/users.service.js";
+import { successResponse } from "../utils/apiResponse.js";
 
 export const getUsers = async (req, res) => {
   try {
     const users = await usersService.getUsers();
-    res.json({ status: "success", payload: users });
+    return successResponse(res, {
+      message: "Lista de usuarios",
+      payload: users,
+    });
   } catch (error) {
-    res.status(500).json({ status: "error", message: error.message });
+    next(error);
   }
 };
 
 export const getUserById = async (req, res) => {
   try {
     const user = await usersService.getUserById(req.params.uid);
-    res.json({ status: "success", payload: user });
+    return successResponse(res, {
+      message: "Usuario encontrado",
+      payload: user,
+    });
   } catch (error) {
-    res.status(500).json({ status: "error", message: error.message });
+    next(error);
   }
 };
 
 export const createUser = async (req, res) => {
   try {
     const user = await usersService.createUser(req.body);
-    res.status(201).json({ status: "success", payload: user });
+    return successResponse(res, {
+      statusCode: 201,
+      message: "Usuario creado",
+      payload: user,
+    });
   } catch (error) {
-    res.status(500).json({ status: "error", message: error.message });
+    next(error);
   }
 };
 
 export const updateUser = async (req, res) => {
   try {
     const user = await usersService.updateUser(req.params.uid, req.body);
-    res.json({ status: "success", payload: user });
+    return successResponse(res, {
+      message: "Usuario actualizado",
+      payload: user,
+    });
   } catch (error) {
-    res.status(500).json({ status: "error", message: error.message });
+    next(error);
   }
 };
 
 export const deleteUser = async (req, res) => {
   try {
     const user = await usersService.deleteUser(req.params.uid);
-    res.json({ status: "success", payload: user });
+    return successResponse(res, {
+      message: "Usuario eliminado",
+      payload: user,
+    });
   } catch (error) {
-    res.status(500).json({ status: "error", message: error.message });
+    next(error);
   }
 };

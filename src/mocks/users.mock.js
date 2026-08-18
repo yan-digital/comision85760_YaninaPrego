@@ -2,22 +2,20 @@ import { faker } from "@faker-js/faker";
 import bcrypt from "bcrypt";
 import { USER_ROLES } from "../constants/index.js";
 
-const availableRoles = [USER_ROLES.CUSTOMER, USER_ROLES.STORE];
-
-export const generateUserMock = async () => {
+export const generateUserMock = async (role = USER_ROLES.CUSTOMER) => {
   const password = await bcrypt.hash("coder123", 10);
   return {
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
     email: faker.internet.email().toLowerCase(),
     password,
-    role: faker.helpers.arrayElement(availableRoles),
+    role,
     documents: [],
   };
 };
 
-export const generateUserMocks = async (quantity) => {
+export const generateUserMocks = async (quantity, role) => {
   return await Promise.all(
-    Array.from({ length: quantity }, () => generateUserMock()),
+    Array.from({ length: quantity }, () => generateUserMock(role)),
   );
 };

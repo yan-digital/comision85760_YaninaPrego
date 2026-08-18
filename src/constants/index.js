@@ -12,3 +12,9 @@ export const USER_ROLES = Object.freeze({
   CUSTOMER: "customer",
   STORE: "store",
 });
+
+export const ORDER_PRIORITY = Object.freeze({
+  LOW: "low",
+  NORMAL: "normal",
+  HIGH: "high",
+});

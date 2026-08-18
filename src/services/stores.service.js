@@ -1,54 +1,48 @@
 import { storesRepository } from "../repositories/stores.repository.js";
+import { usersRepository } from "../repositories/users.repository.js";
+import { createError } from "../utils/apiResponse.js";
 import { USER_ROLES } from "../constants/index.js";
 
 export const storesService = {
   getStores: async () => {
     return storesRepository.findAll();
   },
+
   getStoreById: async (id) => {
     const store = await storesRepository.findById(id);
     if (!store) {
-      const error = new Error("Tienda no encontrada");
-      error.statusCode = 404;
-      throw error;
+      throw createError("STORE_NOT_FOUND");
     }
     return store;
   },
+
   createStore: async (storeData) => {
     const { name, address, owner } = storeData;
     if (!name || !address || !owner) {
-      const error = new Error("Datos incompletos para crear la tienda");
-      error.statusCode = 400;
-      throw error;
+      throw createError("VALIDATION_ERROR");
     }
-    const user = await storesRepository.findOwnerById(owner);
+    const user = await usersRepository.findById(owner);
     if (!user) {
-      const error = new Error("Propietario no encontrado");
-      error.statusCode = 404;
-      throw error;
+      throw createError("USER_NOT_FOUND");
     }
     if (user.role !== USER_ROLES.STORE) {
-      const error = new Error("El propietario debe tener el rol de tienda");
-      error.statusCode = 400;
-      throw error;
+      throw createError("INVALID_USER_ROLE");
     }
     return storesRepository.create(storeData);
   },
+
   updateStore: async (id, storeData) => {
     const store = await storesRepository.update(id, updates);
     if (!store) {
-      const error = new Error("Tienda no encontrada");
-      error.statusCode = 404;
-      throw error;
+      throw createError("STORE_NOT_FOUND");
     }
     return store;
   },
+
   deleteStore: async (id) => {
     const store = await storesRepository.delete(id);
     if (!store) {
-      const error = new Error("Tienda no encontrada");
-      error.statusCode = 404;
-      throw error;
+      throw createError("STORE_NOT_FOUND");
     }
     return store;
   },

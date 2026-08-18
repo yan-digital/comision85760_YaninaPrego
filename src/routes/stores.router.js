@@ -1,5 +1,4 @@
 import { Router } from "express";
-import StoreModel from "../models/store.model.js";
 import {
   getStores,
   getStoreById,
