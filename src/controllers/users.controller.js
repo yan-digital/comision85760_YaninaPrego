@@ -1,7 +1,7 @@
 import { usersService } from "../services/users.service.js";
 import { successResponse } from "../utils/apiResponse.js";
 
-export const getUsers = async (req, res) => {
+export const getUsers = async (req, res, next) => {
   try {
     const users = await usersService.getUsers();
     return successResponse(res, {
@@ -13,7 +13,7 @@ export const getUsers = async (req, res) => {
   }
 };
 
-export const getUserById = async (req, res) => {
+export const getUserById = async (req, res, next) => {
   try {
     const user = await usersService.getUserById(req.params.uid);
     return successResponse(res, {
@@ -25,7 +25,7 @@ export const getUserById = async (req, res) => {
   }
 };
 
-export const createUser = async (req, res) => {
+export const createUser = async (req, res, next) => {
   try {
     const user = await usersService.createUser(req.body);
     return successResponse(res, {
@@ -38,7 +38,7 @@ export const createUser = async (req, res) => {
   }
 };
 
-export const updateUser = async (req, res) => {
+export const updateUser = async (req, res, next) => {
   try {
     const user = await usersService.updateUser(req.params.uid, req.body);
     return successResponse(res, {
@@ -50,7 +50,7 @@ export const updateUser = async (req, res) => {
   }
 };
 
-export const deleteUser = async (req, res) => {
+export const deleteUser = async (req, res, next) => {
   try {
     const user = await usersService.deleteUser(req.params.uid);
     return successResponse(res, {

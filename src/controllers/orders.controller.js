@@ -6,8 +6,6 @@ export const getOrders = async (req, res, next) => {
   try {
     const orders = await ordersService.getOrders();
 
-    logger.info(`Pedido creado correctamente: ${order._id}`);
-
     return successResponse(res, {
       message: "Lista de pedidos",
       payload: orders,
@@ -19,7 +17,7 @@ export const getOrders = async (req, res, next) => {
 
 export const getOrderById = async (req, res, next) => {
   try {
-    const order = await ordersService.getOrderById(req.params.id);
+    const order = await ordersService.getOrderById(req.params.oid);
     return successResponse(res, {
       message: "Pedido encontrado",
       payload: order,
@@ -45,7 +43,7 @@ export const createOrder = async (req, res, next) => {
 export const updateOrderStatus = async (req, res, next) => {
   try {
     const order = await ordersService.updateOrderStatus(
-      req.params.id,
+      req.params.oid,
       req.body.status,
     );
     return successResponse(res, {
@@ -59,7 +57,7 @@ export const updateOrderStatus = async (req, res, next) => {
 
 export const deleteOrder = async (req, res, next) => {
   try {
-    const order = await ordersService.deleteOrder(req.params.id);
+    const order = await ordersService.deleteOrder(req.params.oid);
     return successResponse(res, {
       message: "Pedido eliminado",
       payload: order,

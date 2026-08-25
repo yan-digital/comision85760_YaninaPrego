@@ -1,7 +1,7 @@
 import { storesService } from "../services/stores.service.js";
 import { successResponse } from "../utils/apiResponse.js";
 
-export const getStores = async (req, res) => {
+export const getStores = async (req, res, next) => {
   try {
     const stores = await storesService.getStores();
     return successResponse(res, {
@@ -13,7 +13,7 @@ export const getStores = async (req, res) => {
   }
 };
 
-export const getStoreById = async (req, res) => {
+export const getStoreById = async (req, res, next) => {
   try {
     const store = await storesService.getStoreById(req.params.sid);
     return successResponse(res, {
@@ -25,7 +25,7 @@ export const getStoreById = async (req, res) => {
   }
 };
 
-export const createStore = async (req, res) => {
+export const createStore = async (req, res, next) => {
   try {
     const store = await storesService.createStore(req.body);
     return successResponse(res, {
@@ -38,7 +38,7 @@ export const createStore = async (req, res) => {
   }
 };
 
-export const updateStore = async (req, res) => {
+export const updateStore = async (req, res, next) => {
   try {
     const store = await storesService.updateStore(req.params.sid, req.body);
     return successResponse(res, {
@@ -50,7 +50,7 @@ export const updateStore = async (req, res) => {
   }
 };
 
-export const deleteStore = async (req, res) => {
+export const deleteStore = async (req, res, next) => {
   try {
     const store = await storesService.deleteStore(req.params.sid);
     return successResponse(res, {

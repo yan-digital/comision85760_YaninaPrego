@@ -19,6 +19,9 @@ El proyecto se desarrolla con fines académicos y actualmente incorpora, además
 - Winston
 - winston-daily-rotate-file
 - nodemon (desarrollo)
+- Mocha
+- Chai
+- Supertest
 
 ## 🏗️ Arquitectura
 
@@ -280,6 +283,22 @@ Los errores son registrados mediante el logger y posteriormente procesados por e
 - El archivo `.env` debe mantenerse fuera del repositorio.
 - Las rutas de generación de mocks no se habilitan en producción.
 
+## Testing
+
+El proyecto cuenta con tests automatizados utilizando:
+
+- Mocha
+- Chai
+- Supertest
+- c8 para cobertura de código
+
+### Ejecutar los tests
+
+Para ejecutar todos los tests:
+
+```bash
+npm test
+
 ## 📌 Estado del proyecto
 
 Proyecto desarrollado con fines académicos y de aprendizaje, aplicando conceptos de desarrollo backend, arquitectura por capas, APIs REST, persistencia de datos, generación de datos ficticios, manejo centralizado de errores y logging con Winston.
@@ -289,3 +308,4 @@ Actualmente se encuentra implementada la funcionalidad de logging y monitoreo b�
 ## 📄 Licencia
 
 ISC
+```

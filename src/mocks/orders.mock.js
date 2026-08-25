@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
-import mongoose from "mongoose";
 import { ORDER_STATUS, ORDER_PRIORITY } from "../constants/index.js";
+import mongoose from "mongoose";
 
 export const generateOrderMock = (customerId, storeId) => {
   const items = [
@@ -26,11 +26,17 @@ export const generateOrderMock = (customerId, storeId) => {
   };
 };
 
-export const generateOrderMocks = (quantity, customers, stores) => {
+export const generateOrderMocks = (quantity, customers = [], stores = []) => {
   const orders = [];
   for (let i = 0; i < quantity; i++) {
-    const customerId = faker.helpers.arrayElement(customers);
-    const storeId = faker.helpers.arrayElement(stores);
+    const customerId =
+      customers.length > 0
+        ? faker.helpers.arrayElement(customers)
+        : new mongoose.Types.ObjectId();
+    const storeId =
+      stores.lenght > 0
+        ? faker.helpers.arrayElement(stores)
+        : new mongoose.Types.ObjectId();
     orders.push(generateOrderMock(customerId, storeId));
   }
   return orders;

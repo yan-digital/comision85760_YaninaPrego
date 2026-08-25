@@ -1,4 +1,4 @@
-import { generateUserMock, generateUserMocks } from "../mocks/users.mock.js";
+import { generateUserMocks } from "../mocks/users.mock.js";
 import { generateOrderMocks } from "../mocks/orders.mock.js";
 import { generateData } from "../controllers/mocks.controller.js";
 import { Router } from "express";

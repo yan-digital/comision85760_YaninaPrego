@@ -27,6 +27,7 @@ export function createError(code, customMessage = null) {
     ERROR_DICTIONARY[code] || ERROR_DICTIONARY.INTERNAL_SERVER_ERROR;
   const error = new Error(customMessage || errorDefinition.message);
   error.code = ERROR_DICTIONARY[code] ? code : "INTERNAL_SERVER_ERROR";
+  error.statusCode = errorDefinition.statusCode;
 
   return error;
 }

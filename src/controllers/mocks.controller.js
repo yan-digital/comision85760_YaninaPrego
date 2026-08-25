@@ -38,7 +38,7 @@ export const generateData = async (req, res) => {
     const mockOwners = await generateUserMocks(stores, USER_ROLES.STORE);
     const mockUsers = [...mockCustomers, ...mockOwners];
 
-    const createdUsers = await usersRepository.insertMany(mockUsers);
+    const createdUsers = await usersRepository.insertManyUsers(mockUsers);
 
     //filtros por usuarios owners y tipo tienda
     const owners = createdUsers.filter(
@@ -49,7 +49,7 @@ export const generateData = async (req, res) => {
     );
 
     const mockStores = generateStoreMocks(owners);
-    const createdStores = await storesRepository.insertMany(mockStores);
+    const createdStores = await storesRepository.insertManyStores(mockStores);
 
     const mockOrders = generateOrderMocks(orders, customers, createdStores);
     const createdOrders = await ordersRepository.insertManyOrders(mockOrders);

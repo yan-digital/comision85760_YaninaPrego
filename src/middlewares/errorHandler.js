@@ -8,6 +8,10 @@ export function errorHandler(err, req, res, next) {
     handledError = createError("VALIDATION_ERROR", "ID invalido");
   }
 
+  if (err.code === 11000) {
+    handledError = createError("USER_ALREADY_EXISTS");
+  }
+
   const statusCode = handledError.statusCode || 500;
 
   if (statusCode >= 500) {

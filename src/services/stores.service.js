@@ -32,7 +32,7 @@ export const storesService = {
   },
 
   updateStore: async (id, storeData) => {
-    const store = await storesRepository.update(id, updates);
+    const store = await storesRepository.update(id, storeData);
     if (!store) {
       throw createError("STORE_NOT_FOUND");
     }
