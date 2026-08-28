@@ -1,6 +1,6 @@
 import { usersRepository } from "../repositories/users.repository.js";
 import { createError } from "../utils/apiResponse.js";
-import { USER_ROLES } from "../constants/index.js";
+import { USER_ROLES, DOCUMENT_TYPES } from "../constants/index.js";
 
 export const usersService = {
   getUsers: async () => {
@@ -39,5 +39,31 @@ export const usersService = {
       throw createError("USER_NOT_FOUND");
     }
     return user;
+  },
+
+  addDocument: async (id, file, type) => {
+    if (!file) {
+      throw createError("FILE_REQUIRED");
+    }
+    if (!Object.values(DOCUMENT_TYPES).includes(type)) {
+      throw createError("INVALID_DOCUMENT_TYPE");
+    }
+    const user = await usersRepository.findById(id);
+    if (!user) {
+      throw createError("USER_NOT_FOUND");
+    }
+
+    const document = {
+      originalName: file.originalname,
+      fileName: file.filename,
+      path: file.path,
+      mimeType: file.mimetype,
+      size: file.size,
+      type,
+    };
+
+    const documents = [...user.documents, document];
+
+    return usersRepository.update(id, { documents });
   },
 };

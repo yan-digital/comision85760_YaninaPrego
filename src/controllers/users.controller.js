@@ -1,5 +1,6 @@
 import { usersService } from "../services/users.service.js";
 import { successResponse } from "../utils/apiResponse.js";
+import fs from "fs";
 
 export const getUsers = async (req, res, next) => {
   try {
@@ -58,6 +59,25 @@ export const deleteUser = async (req, res, next) => {
       payload: user,
     });
   } catch (error) {
+    next(error);
+  }
+};
+
+export const uploadUserDocument = async (req, res, next) => {
+  try {
+    const { uid } = req.params;
+    const { type } = req.body;
+    const file = req.file;
+    const user = await usersService.addDocument(uid, file, type);
+
+    return successResponse(res, {
+      message: "Documento agregado correctamente",
+      payload: user,
+    });
+  } catch (error) {
+    if (req.file) {
+      await fs.promises.unlink(req.file.path);
+    }
     next(error);
   }
 };

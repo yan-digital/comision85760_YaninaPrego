@@ -18,3 +18,7 @@ export const ORDER_PRIORITY = Object.freeze({
   NORMAL: "normal",
   HIGH: "high",
 });
+
+export const DOCUMENT_TYPES = Object.freeze({
+  USER_DOCUMENT: "user_document",
+});

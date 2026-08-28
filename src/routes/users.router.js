@@ -5,7 +5,9 @@ import {
   createUser,
   updateUser,
   deleteUser,
+  uploadUserDocument,
 } from "../controllers/users.controller.js";
+import upload from "../middlewares/upload.middleware.js";
 
 const router = Router();
 /**
@@ -153,5 +155,60 @@ router.put("/:uid", updateUser);
  *               $ref: "#/components/schemas/ErrorResponse"
  */
 router.delete("/:uid", deleteUser);
+/**
+ * @swagger
+ *  /api/users/{uid}/documents:
+ *    post:
+ *      summary: Subir un documento de usuario
+ *      description: Permite subir un documento PDF y asociarlo a un usuario existente.
+ *      tags:
+ *        - Users
+ *      parameters:
+ *        - in: path
+ *          name: uid
+ *          required: true
+ *          description: ID del usuario al que se asociará el documento
+ *          schema:
+ *            type: string
+ *            example: 6a79acfc46e1267a367d8b2c
+ *      requestBody:
+ *        required: true
+ *        content:
+ *          multipart/form-data:
+ *            schema:
+ *              type: object
+ *              required:
+ *                - document
+ *                - type
+ *              properties:
+ *                document:
+ *                  type: string
+ *                  format: binary
+ *                  description: Archivo PDF del documento
+ *                type:
+ *                  type: string
+ *                  description: Tipo de documento
+ *                  example: user_document
+ *      responses:
+ *        200:
+ *          description: Documento agregado correctamente
+ *          content:
+ *            application/json:
+ *            schema:
+ *              $ref: "#/components/schemas/UserResponse"
+ *        400:
+ *          description: Archivo faltante, tipo de documento invalido o tipo de archivo no permitido
+ *          content:
+ *            application/json:
+ *              schema:
+ *                $ref: "#/components/schemas/ErrorResponse"
+ *        404:
+ *          description: Usuario no encontrado
+ *          content:
+ *            application/json:
+ *              schema:
+ *                $ref: "#/components/schemas/ErrorResponse"
+ */
+router.post("/:uid/documents", upload.single("document"), uploadUserDocument);
 
 export default router;

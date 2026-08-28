@@ -12,6 +12,10 @@ export function errorHandler(err, req, res, next) {
     handledError = createError("USER_ALREADY_EXISTS");
   }
 
+  if (err.code === "LIMIT_FILE_SIZE") {
+    handledError = createError("FILE_TOO_LARGE");
+  }
+
   const statusCode = handledError.statusCode || 500;
 
   if (statusCode >= 500) {

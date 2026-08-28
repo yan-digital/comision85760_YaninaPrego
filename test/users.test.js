@@ -241,4 +241,99 @@ describe("Users API", () => {
       expect(response.body.message).to.equal("ID invalido");
     });
   });
+  describe("POST /api/users/:uid/documents", () => {
+    let userId;
+
+    beforeEach(async () => {
+      const response = await requester.post("/api/users").send({
+        firstName: "Test",
+        lastName: "Documento",
+        email: `document-${Date.now()}-${Math.random()}@example.com`,
+        password: "123456",
+        role: "customer",
+      });
+
+      userId = response.body.payload._id;
+    });
+
+    afterEach(async () => {
+      await UserModel.findByIdAndDelete(userId);
+    });
+
+    it("deberia subir un documento correctamente", async () => {
+      const response = await requester
+        .post(`/api/users/${userId}/documents`)
+        .field("type", "user_document")
+        .attach("document", "test/fixtures/test.pdf");
+
+      expect(response.status).to.equal(200);
+      expect(response.body.status).to.equal("success");
+      expect(response.body.message).to.equal(
+        "Documento agregado correctamente",
+      );
+
+      expect(response.body.payload).to.be.an("object");
+      expect(response.body.payload._id).to.equal(userId);
+      expect(response.body.payload.documents).to.be.an("array");
+      expect(response.body.payload.documents).to.have.lengthOf(1);
+
+      const document = response.body.payload.documents[0];
+
+      expect(document).to.have.property("originalName");
+      expect(document).to.have.property("fileName");
+      expect(document).to.have.property("path");
+      expect(document).to.have.property("mimeType");
+      expect(document).to.have.property("size");
+      expect(document.type).to.equal("user_document");
+    });
+
+    it("deberia devolver 404 si el usuario no existe", async () => {
+      const fakeId = new mongoose.Types.ObjectId();
+
+      const response = await requester
+        .post(`/api/users/${fakeId}/documents`)
+        .field("type", "user_document")
+        .attach("document", "test/fixtures/test.pdf");
+
+      expect(response.status).to.equal(404);
+      expect(response.body.status).to.equal("error");
+      expect(response.body.error).to.equal("USER_NOT_FOUND");
+      expect(response.body.message).to.equal("Usuario no encontrado");
+    });
+
+    it("deberia devolver 400 si no se adjunta un archivo", async () => {
+      const response = await requester
+        .post(`/api/users/${userId}/documents`)
+        .field("type", "user_document");
+
+      expect(response.status).to.equal(400);
+      expect(response.body.status).to.equal("error");
+      expect(response.body.error).to.equal("FILE_REQUIRED");
+      expect(response.body.message).to.equal("Debe adjuntar un archivo");
+    });
+
+    it("deberia devolver 400 si el tipo de documento es invalido", async () => {
+      const response = await requester
+        .post(`/api/users/${userId}/documents`)
+        .field("type", "documento_inventado")
+        .attach("document", "test/fixtures/test.pdf");
+
+      expect(response.status).to.equal(400);
+      expect(response.body.status).to.equal("error");
+      expect(response.body.error).to.equal("INVALID_DOCUMENT_TYPE");
+      expect(response.body.message).to.equal("Tipo de documento invalido");
+    });
+
+    it("deberia devolver 400 si el archivo no es un PDF", async () => {
+      const response = await requester
+        .post(`/api/users/${userId}/documents`)
+        .field("type", "user_document")
+        .attach("document", "package.json");
+
+      expect(response.status).to.equal(400);
+      expect(response.body.status).to.equal("error");
+      expect(response.body.error).to.equal("INVALID_FILE_TYPE");
+      expect(response.body.message).to.equal("Tipo de archivo no permitido");
+    });
+  });
 });
