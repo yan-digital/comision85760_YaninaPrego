@@ -4,8 +4,10 @@ import {
   getOrderById,
   createOrder,
   updateOrderStatus,
+  uploadOrderProof,
   deleteOrder,
 } from "../controllers/orders.controller.js";
+import upload from "../middlewares/upload.middleware.js";
 
 const router = Router();
 /**
@@ -134,6 +136,57 @@ router.post("/", createOrder);
  *              $ref: "#/components/schemas/ErrorResponse"
  */
 router.put("/:oid/status", updateOrderStatus);
+/**
+ * @swagger
+ * /api/orders/{oid}/proof:
+ *   post:
+ *     summary: Subir comprobante de un pedido
+ *     description: Agrega un comprobante en formato PDF a un pedido existente.
+ *     tags:
+ *       - Orders
+ *     parameters:
+ *       - in: path
+ *         name: oid
+ *         required: true
+ *         description: ID del pedido
+ *         schema:
+ *           type: string
+ *         example: 6a46646de068d46fc6bbda5a
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - proof
+ *             properties:
+ *               proof:
+ *                 type: string
+ *                 format: binary
+ *                 description: Archivo PDF del comprobante
+ *     responses:
+ *       200:
+ *         description: Comprobante agregado correctamente
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/OrderResponse"
+ *       400:
+ *         description: Archivo requerido o tipo de archivo inválido
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/ErrorResponse"
+ *       404:
+ *         description: Pedido no encontrado
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/ErrorResponse"
+ */
+router.post("/:oid/proof", upload.single("proof"), uploadOrderProof);
+router.post("/:oid/proof", upload.single("proof"), uploadOrderProof);
 /**
  * @swagger
  * /api/orders/{oid}:

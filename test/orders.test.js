@@ -9,6 +9,8 @@ import UserModel from "../src/models/user.model.js";
 import StoreModel from "../src/models/store.model.js";
 import OrderModel from "../src/models/order.model.js";
 
+import fs from "fs";
+
 const requester = supertest(app);
 
 const getFakeOrderId = () => new mongoose.Types.ObjectId();
@@ -347,6 +349,67 @@ describe("Orders API", () => {
       expect(response.body.status).to.equal("error");
       expect(response.body.error).to.equal("VALIDATION_ERROR");
       expect(response.body.message).to.equal("ID invalido");
+    });
+  });
+  describe("POST /api/orders/:oid/proof", () => {
+    it("deberia subir un comprobante correctamente", async () => {
+      const storeUser = await UserModel.create(
+        createTestUser({ role: "store" }),
+      );
+
+      const customer = await UserModel.create(createTestUser());
+
+      const store = await StoreModel.create(createTestStore(storeUser._id));
+
+      const order = await OrderModel.create(
+        createTestOrder(customer._id, store._id),
+      );
+
+      const response = await requester
+        .post(`/api/orders/${order._id}/proof`)
+        .attach("proof", Buffer.from("%PDF-1.4 archivo de prueba"), {
+          filename: "comprobante.pdf",
+          contentType: "application/pdf",
+        });
+
+      expect(response.status).to.equal(200);
+      expect(response.body.status).to.equal("success");
+      expect(response.body.message).to.equal(
+        "Comprobante agregado correctamente",
+      );
+      expect(response.body.payload).to.be.an("object");
+
+      const updatedOrder = await OrderModel.findById(order._id);
+
+      expect(updatedOrder.proof).to.be.an("object");
+      expect(updatedOrder.proof.originalName).to.equal("comprobante.pdf");
+      expect(updatedOrder.proof.mimeType).to.equal("application/pdf");
+
+      if (updatedOrder.proof.path) {
+        await fs.promises.unlink(updatedOrder.proof.path);
+      }
+
+      await OrderModel.findByIdAndDelete(order._id);
+      await StoreModel.findByIdAndDelete(store._id);
+      await UserModel.deleteMany({
+        _id: { $in: [storeUser._id, customer._id] },
+      });
+    });
+
+    it("deberia devolver 404 si el pedido no existe", async () => {
+      const fakeOrderId = getFakeOrderId();
+
+      const response = await requester
+        .post(`/api/orders/${fakeOrderId}/proof`)
+        .attach("proof", Buffer.from("%PDF-1.4 archivo de prueba"), {
+          filename: "comprobante.pdf",
+          contentType: "application/pdf",
+        });
+
+      expect(response.status).to.equal(404);
+      expect(response.body.status).to.equal("error");
+      expect(response.body.error).to.equal("ORDER_NOT_FOUND");
+      expect(response.body.message).to.equal("Pedido no encontrado");
     });
   });
 });

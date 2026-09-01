@@ -169,6 +169,34 @@ npx nodemon src/server.js
 
 El servidor utiliza el puerto definido mediante la variable `PORT` del archivo `.env`.
 
+## 🐳 Docker
+
+El proyecto está dockerizado para facilitar su ejecución en un entorno controlado.
+
+### Construir la imagen
+
+Desde la raíz del proyecto:
+
+```bash
+docker build -t shipnow-api .
+```
+
+### Ejecutar el contenedor
+
+```bash
+docker run -p 8080:8080 --env-file .env shipnow-api
+```
+
+La API quedará disponible en:
+
+```text
+http://localhost:8080
+```
+
+Las variables de entorno necesarias se encuentran definidas en el archivo `.env`.
+
+El archivo `.dockerignore` excluye archivos y directorios que no deben formar parte de la imagen, como `node_modules`, `.env` y `uploads`.
+
 ## 👥 Usuarios
 
 La API permite realizar operaciones CRUD sobre usuarios:

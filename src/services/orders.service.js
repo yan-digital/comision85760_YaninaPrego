@@ -62,6 +62,27 @@ export const ordersService = {
     }
     return order;
   },
+  addProof: async (id, file) => {
+    if (!file) {
+      throw createError("FILE_REQUIRED");
+    }
+
+    const order = await ordersRepository.findById(id);
+
+    if (!order) {
+      throw createError("ORDER_NOT_FOUND");
+    }
+
+    const proof = {
+      originalName: file.originalname,
+      fileName: file.filename,
+      path: file.path,
+      mimeType: file.mimetype,
+      size: file.size,
+    };
+
+    return ordersRepository.addProof(id, proof);
+  },
   deleteOrder: async (id) => {
     const order = await ordersRepository.delete(id);
     if (!order) {

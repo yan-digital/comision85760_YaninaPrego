@@ -17,6 +17,13 @@ export const ordersRepository = {
       { new: true, runValidators: true },
     );
   },
+  addProof: async (id, proof) => {
+    return await OrderModel.findByIdAndUpdate(
+      id,
+      { proof },
+      { new: true, runValidators: true },
+    );
+  },
   delete: async (id) => {
     return await OrderModel.findByIdAndDelete(id);
   },

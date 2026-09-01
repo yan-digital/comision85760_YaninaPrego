@@ -1,7 +1,5 @@
 import { ordersService } from "../services/orders.service.js";
 import { successResponse } from "../utils/apiResponse.js";
-import logger from "../config/logger.js";
-
 export const getOrders = async (req, res, next) => {
   try {
     const orders = await ordersService.getOrders();
@@ -48,6 +46,19 @@ export const updateOrderStatus = async (req, res, next) => {
     );
     return successResponse(res, {
       message: "Estado del pedido actualizado",
+      payload: order,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const uploadOrderProof = async (req, res, next) => {
+  try {
+    const order = await ordersService.addProof(req.params.oid, req.file);
+
+    return successResponse(res, {
+      message: "Comprobante agregado correctamente",
       payload: order,
     });
   } catch (error) {
