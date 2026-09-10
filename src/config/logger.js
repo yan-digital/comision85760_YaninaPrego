@@ -21,6 +21,34 @@ winston.addColors({
   debug: "blue",
 });
 
+const transports = [
+  new DailyRotateFile({
+    filename: "logs/error-%DATE%.log",
+    datePattern: "YYYY-MM-DD",
+    level: "error",
+    maxFiles: "7d",
+  }),
+];
+
+if (!envConfig.isProd) {
+  transports.push(
+    new winston.transports.Console({
+      format: winston.format.combine(
+        winston.format.colorize(),
+        winston.format.timestamp(),
+        winston.format.printf(
+          ({ timestamp, level, message, stack, ...meta }) => {
+            const details = Object.keys(meta).length
+              ? ` ${JSON.stringify(meta)}`
+              : "";
+            return `${timestamp}[${level}]${stack || message}${details}`;
+          },
+        ),
+      ),
+    }),
+  );
+}
+
 const logger = winston.createLogger({
   levels: customLevels.levels,
   level: envConfig.isProd ? "info" : "debug",
@@ -36,30 +64,7 @@ const logger = winston.createLogger({
     }),
   ),
 
-  transports: [
-    new winston.transports.Console({
-      format: winston.format.combine(
-        winston.format.colorize(),
-        winston.format.timestamp(),
-        winston.format.printf(
-          ({ timestamp, level, message, stack, ...meta }) => {
-            const details = Object.keys(meta).length
-              ? ` ${JSON.stringify(meta)}`
-              : "";
-
-            return `${timestamp} [${level}] ${stack || message}${details}`;
-          },
-        ),
-      ),
-    }),
-
-    new DailyRotateFile({
-      filename: "logs/error-%DATE%.log",
-      datePattern: "YYYY-MM-DD",
-      level: "error",
-      maxFiles: "7d",
-    }),
-  ],
+  transports,
 });
 
 export default logger;

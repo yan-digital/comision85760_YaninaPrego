@@ -19,7 +19,6 @@
     "express": "^5.2.1",
     "mongoose": "^9.8.0",
     "multer": "^2.2.0",
-    "nodemon": "^3.1.14",
     "swagger-jsdoc": "^6.3.0",
     "swagger-ui": "^5.32.14",
     "swagger-ui-express": "^5.0.1",
@@ -27,6 +26,7 @@
     "winston-daily-rotate-file": "^5.0.0"
   },
   "devDependencies": {
+    "nodemon": "^3.1.14",
     "@faker-js/faker": "^10.5.0",
     "chai": "^6.2.2",
     "mocha": "^11.8.0",

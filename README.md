@@ -424,10 +424,16 @@ Los tests cubren las principales operaciones de la API, incluyendo:
 
 ### Ejecutar los tests
 
-Para ejecutar todos los tests:
+Para ejecutar todos los tests localmente:
 
 ```bash
 npm test
+```
+
+Para ejecutar los test dentro de Docker:
+
+```bash
+docker compose run --rm -e NODE_ENV=test api npm test
 ```
 
 ## 📌 Estado del proyecto
